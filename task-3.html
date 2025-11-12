@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphanumeric Input Only</title>
+</head>
+<body>
+    <label for="alphaNumInput">Enter Text (Letters and Numbers Only):</label><br>
+    <input type="text" id="alphaNumInput">
+    <p style="font-style: italic; color: gray;">* Symbols and spaces will be automatically removed.</p>
+    
+    <script>
+        document.getElementById('alphaNumInput').addEventListener('input', function (event) {
+            let input = event.target;
+            let value = input.value;
+            // [^a-zA-Z0-9] matches any character that is NOT an alphabet (a-z, A-Z) or a digit (0-9).
+            let cleanValue = value.replace(/[^a-zA-Z0-9]/g, '');
+            if (value !== cleanValue) {
+                input.value = cleanValue;
+            }
+        });
+    </script>
+</body>
+</html>

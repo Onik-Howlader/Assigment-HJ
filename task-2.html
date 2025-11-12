@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minimum Character Validation</title>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <label for="inputField">Enter Text (Min 5 Characters):</label><br>
+        <input type="text" id="inputField" name="data" required minlength="5">
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function validateForm() {
+            const input = document.getElementById('inputField');
+
+            // Check if the HTML validation failed (e.g., length is less than 5)
+            if (!input.checkValidity()) {
+                // If validation failed, the browser will show a built-in error message.
+                return false;
+            }
+            // If validation passed
+            alert('Form Submitted!');
+            return true;
+        }
+    </script>
+</body>
+</html>

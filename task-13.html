@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Dropdown</title>
+</head>
+<body>
+    <label for="faculty">Select Faculty:</label><br>
+    <select id="faculty" onchange="populateDepartments(this.value)">
+        <option value="">-- Select Faculty --</option>
+        <option value="engineering">Faculty of Engineering</option>
+        <option value="science">Faculty of Science</option>
+        <option value="arts">Faculty of Arts</option>
+    </select>
+    <br><br>
+    <label for="department">Select Department:</label><br>
+    <select id="department">
+        <option value="">-- Select Department --</option>
+    </select>
+    <script>
+        const departmentData = {
+            engineering: ["CSE", "EEE", "ME", "CE"],
+            science: ["Physics", "Chemistry", "Math", "Statistics"],
+            arts: ["English", "History", "Sociology", "Philosophy"]
+        };
+        function populateDepartments(facultyValue) {
+            const departmentDropdown = document.getElementById('department');
+            departmentDropdown.innerHTML = '<option value="">-- Select Department --</option>';
+            // Check if a faculty was actually selected and if it exists in the data
+            if (facultyValue && departmentData[facultyValue]) {
+                const departments = departmentData[facultyValue];
+                // Loop through the array of departments for the selected faculty
+                departments.forEach(department => {
+                    const option = document.createElement('option');
+                    option.value = department;
+                    option.textContent = department;
+                    departmentDropdown.appendChild(option);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

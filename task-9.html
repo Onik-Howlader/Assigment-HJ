@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="return validateRadio()">
+        <p>Select your favorite drink:</p>
+        <label><input type="radio" name="drink" value="coffee"> Coffee</label>
+        <label><input type="radio" name="drink" value="tea"> Tea</label>
+        <label><input type="radio" name="drink" value="water"> Water</label>
+        <p id="radioError" style="color: red;"></p>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function validateRadio() {
+            // Get all radio buttons with the name 'drink'
+            const radioGroup = document.getElementsByName('drink');
+            const errorDisplay = document.getElementById('radioError');
+            let isSelected = false;
+            for (let i = 0; i < radioGroup.length; i++) {
+                if (radioGroup[i].checked) {
+                    isSelected = true;
+                    break;
+                }
+            }
+            if (!isSelected) {
+                errorDisplay.textContent = "Please select a drink option.";
+                return false; // Prevent submission
+            } else {
+                errorDisplay.textContent = "";
+                alert("Selection made! Form submitted.");
+                return true; // Allow submission
+            }
+        }
+    </script>
+</body>
+</html>

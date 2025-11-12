@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Character Limit Textbox</title>
+</head>
+
+<body>
+    <h3>Limit the number of characters</h3>
+    <textarea id="Textbox" rows="4" cols="50" maxlength="20" onkeyup="updateCount(this, 20, 'charCount')">
+    </textarea>
+
+    <p>
+        Characters remaining: <span id="charCount">20</span>
+    </p>
+
+    <script>
+        function updateCount(textarea, maxChars, countDisplayId) {
+            const currentLength = textarea.value.length;
+            const remaining = maxChars - currentLength;
+
+            // Update the display for the remaining characters
+            document.getElementById(countDisplayId).textContent = remaining;
+        }
+    </script>
+</body>
+</html>

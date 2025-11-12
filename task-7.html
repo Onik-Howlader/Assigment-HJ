@@ -1,0 +1,37 @@
+<form onsubmit="return validateEmail()">
+    <label for="emailField">Enter Email:</label><br>
+    <input type="text" id="emailField" name="user_email">
+    <br>
+    <span id="emailError" style="color: red;"></span>
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    function validateEmail() {
+        const emailInput = document.getElementById('emailField');
+        const errorDisplay = document.getElementById('emailError');
+        const email = emailInput.value.trim();
+
+        // Basic RegEx for email: 
+        // Checks for characters@characters.domain
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            errorDisplay.textContent = "Email is required.";
+            emailInput.focus();
+            return false;
+        }
+
+        if (!emailPattern.test(email)) {
+            errorDisplay.textContent = "Please enter a valid email format (e.g., user@example.com).";
+            emailInput.focus();
+            return false;
+        }
+
+        // If validation passes
+        errorDisplay.textContent = "";
+        alert("Email is valid. Form submitted!");
+        return true;
+    }
+</script>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown</title>
+</head>
+<body>
+    <form onsubmit="return validateSelections()">
+    
+        <label for="myDropdown">Select a vegetables:</label><br>
+        <select id="myDropdown" name="color">
+            <option value="">Select an option...</option>
+            <option value="red">Turnip</option>
+            <option value="blue">Cauliflower</option>
+            <option value="green">Cabbage</option>
+            <option value="green">Carrot</option>
+        </select>
+        <br>
+        <span id="dropdownError" style="color: red;"></span>
+        <hr>
+        <label>
+            <input type="checkbox" id="myCheckbox" name="agree">
+            I agree to the terms and conditions.
+        </label>
+        <br>
+        <span id="checkboxError" style="color: red;"></span>
+        <hr>
+        <button type="submit">Submit</button>
+    </form>
+    
+    <script>
+        function validateSelections() {
+            const dropdown = document.getElementById('myDropdown');
+            const checkbox = document.getElementById('myCheckbox');
+            let isValid = true;
+            if (dropdown.value === "") {
+                document.getElementById('dropdownError').textContent = "Please select a color.";
+                isValid = false;
+            } else {
+                document.getElementById('dropdownError').textContent = "";
+            }
+            // --- Checkbox Validation ---
+            if (!checkbox.checked) {
+                document.getElementById('checkboxError').textContent = "You must agree to the terms.";
+                isValid = false;
+            } else {
+                document.getElementById('checkboxError').textContent = "";
+            }
+            if (isValid) {
+                alert("Both fields are valid! Form submitted.");
+            }
+            return isValid;
+        }
+    </script>
+</body>
+</html>

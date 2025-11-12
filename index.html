@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Engineering - Assignment 1 (All Tasks)</title>
+
+    <!-- ✅ Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .task-card {
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.9em;
+        }
+
+        .ok {
+            color: green;
+            font-size: 0.9em;
+        }
+
+        .card-header {
+            font-weight: 600;
+        }
+
+        button[disabled] {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-4">
+        <h2 class="text-center text-primary mb-4">Web Engineering – Assignment 1 (All JS Tasks)</h2>
+
+        <form id="mainForm" onsubmit="handleSubmit(event)">
+
+            <!-- Task 1 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-primary text-white">Task 1 — Maximum Character Entry</div>
+                <div class="card-body">
+                    <label class="form-label">Enter up to 20 characters:</label>
+                    <input type="text" id="maxText" maxlength="20" class="form-control" placeholder="Type something...">
+                    <small class="text-muted">Remaining: <span id="remaining" class="fw-bold">20</span></small>
+                </div>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-success text-white">Task 2 — Minimum 5 Characters</div>
+                <div class="card-body">
+                    <input id="minText" class="form-control" type="text" placeholder="Enter minimum 5 characters">
+                    <div id="minTextMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-info text-white">Task 3 — Allow Only Alphabets</div>
+                <div class="card-body">
+                    <input id="onlyChars" class="form-control" type="text" placeholder="Only letters (A–Z)">
+                    <div id="onlyCharsMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 4 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-warning text-dark">Task 4 — Allow Only Numbers</div>
+                <div class="card-body">
+                    <input id="onlyNums" class="form-control" type="text" placeholder="Numbers only (0–9)">
+                    <div id="onlyNumsMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 5 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-secondary text-white">Task 5 — Allow Alphanumeric Only</div>
+                <div class="card-body">
+                    <input id="alnum" class="form-control" type="text" placeholder="Letters and numbers only">
+                    <div id="alnumMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 6 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-danger text-white">Task 6 — Mandatory Field</div>
+                <div class="card-body">
+                    <input id="mandatory" class="form-control" type="text" placeholder="This field is required">
+                    <div id="mandatoryMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 7 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-dark text-white">Task 7 — Email Validation</div>
+                <div class="card-body">
+                    <input id="email" class="form-control" type="email" placeholder="example@gmail.com">
+                    <div id="emailMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 8 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-primary text-white">Task 8 — Checkbox and Dropdown</div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input type="checkbox" id="agreeCheck" class="form-check-input">
+                        <label for="agreeCheck" class="form-check-label">I agree to the terms</label>
+                    </div>
+                    <select id="choose" class="form-select">
+                        <option value="">-- select option --</option>
+                        <option value="one">Option 1</option>
+                        <option value="two">Option 2</option>
+                    </select>
+                    <div id="chooseMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 9 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-success text-white">Task 9 — Radio Validation</div>
+                <div class="card-body">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="gender" value="male" id="male">
+                        <label class="form-check-label" for="male">Male</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="gender" value="female" id="female">
+                        <label class="form-check-label" for="female">Female</label>
+                    </div>
+                    <div id="radioMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 10 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-info text-white">Task 10 — Bangladeshi Mobile Validation</div>
+                <div class="card-body">
+                    <input id="mobile" class="form-control" type="text"
+                        placeholder="e.g. 017xxxxxxxx or +88017xxxxxxxx">
+                    <div id="mobileMsg" class="error mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Task 13 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-warning text-dark">Task 13 — Dynamic Dropdown (Faculty → Department)</div>
+                <div class="card-body">
+                    <select id="faculty" class="form-select mb-2">
+                        <option value="">-- select faculty --</option>
+                        <option value="eng">Engineering</option>
+                        <option value="sci">Science</option>
+                        <option value="bus">Business</option>
+                    </select>
+                    <select id="department" class="form-select">
+                        <option value="">-- select department --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Task 11 & 14 -->
+            <div class="card task-card shadow-sm">
+                <div class="card-header bg-dark text-white">Task 11 & 14 — Final Submission</div>
+                <div class="card-body text-center">
+                    <button id="submitBtn" type="submit" class="btn btn-lg btn-primary" disabled>Submit</button>
+                    <p class="text-muted mt-2 mb-0">Submit enabled after all validations are correct</p>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ✅ JavaScript Section -->
+    <script>
+        const $ = id => document.getElementById(id);
+        const maxText = $('maxText'), remaining = $('remaining'), minText = $('minText'), minTextMsg = $('minTextMsg'),
+            onlyChars = $('onlyChars'), onlyCharsMsg = $('onlyCharsMsg'), onlyNums = $('onlyNums'), onlyNumsMsg = $('onlyNumsMsg'),
+            alnum = $('alnum'), alnumMsg = $('alnumMsg'), mandatory = $('mandatory'), mandatoryMsg = $('mandatoryMsg'),
+            email = $('email'), emailMsg = $('emailMsg'), agreeCheck = $('agreeCheck'), choose = $('choose'), chooseMsg = $('chooseMsg'),
+            radioMsg = $('radioMsg'), mobile = $('mobile'), mobileMsg = $('mobileMsg'), faculty = $('faculty'), department = $('department'),
+            submitBtn = $('submitBtn'), mainForm = $('mainForm');
+
+        function updateRemaining() { remaining.textContent = 20 - maxText.value.length; }
+        maxText.addEventListener('input', updateRemaining);
+
+        function validateMinText() { if (minText.value.trim().length < 5) { minTextMsg.textContent = 'Minimum 5 characters required'; return false; } minTextMsg.textContent = ''; return true; }
+        minText.oninput = () => { validateMinText(); validateAll(); };
+
+        function validateOnlyChars() { const v = onlyChars.value.trim(); if (!v) return false; if (!/^[A-Za-z\s]+$/.test(v)) { onlyCharsMsg.textContent = 'Only letters allowed'; return false; } onlyCharsMsg.textContent = ''; return true; }
+        onlyChars.oninput = () => { validateOnlyChars(); validateAll(); };
+
+        function validateOnlyNums() { const v = onlyNums.value.trim(); if (!v) return false; if (!/^[0-9]+$/.test(v)) { onlyNumsMsg.textContent = 'Only digits allowed'; return false; } onlyNumsMsg.textContent = ''; return true; }
+        onlyNums.oninput = () => { validateOnlyNums(); validateAll(); };
+
+        function validateAlnum() { const v = alnum.value.trim(); if (!v) return false; if (!/^[A-Za-z0-9]+$/.test(v)) { alnumMsg.textContent = 'Only letters/numbers'; return false; } alnumMsg.textContent = ''; return true; }
+        alnum.oninput = () => { validateAlnum(); validateAll(); };
+
+        function validateMandatory() { if (!mandatory.value.trim()) { mandatoryMsg.textContent = 'This field is required'; return false; } mandatoryMsg.textContent = ''; return true; }
+        mandatory.oninput = () => { validateMandatory(); validateAll(); };
+
+        function validateEmail() { const v = email.value.trim(); const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/; if (!re.test(v)) { emailMsg.textContent = 'Invalid email'; return false; } emailMsg.textContent = ''; return true; }
+        email.oninput = () => { validateEmail(); validateAll(); };
+
+        function validateCheckboxAndDropdown() { if (!agreeCheck.checked) { chooseMsg.textContent = 'Please check the box'; return false; } if (choose.value === '') { chooseMsg.textContent = 'Select an option'; return false; } chooseMsg.textContent = ''; return true; }
+        agreeCheck.onchange = () => { alert('Checkbox is now ' + (agreeCheck.checked ? 'checked' : 'unchecked')); validateCheckboxAndDropdown(); validateAll(); };
+        choose.onchange = () => { validateCheckboxAndDropdown(); validateAll(); };
+
+        function validateRadio() { const r = document.getElementsByName('gender'); for (const x of r) { if (x.checked) { radioMsg.textContent = ''; return true; } } radioMsg.textContent = 'Please select one'; return false; }
+        document.querySelectorAll('input[name="gender"]').forEach(r => r.onchange = () => { validateRadio(); validateAll(); });
+
+        function validateMobile() { const v = mobile.value.trim(); const re = /^(01[0-9]{9}|\\+8801[0-9]{9})$/; if (!re.test(v)) { mobileMsg.textContent = 'Invalid BD number'; return false; } mobileMsg.textContent = ''; return true; }
+        mobile.oninput = () => { validateMobile(); validateAll(); };
+
+        const departmentsByFaculty = { 'eng': ['CSE', 'EEE', 'ME', 'CE'], 'sci': ['Physics', 'Chemistry', 'Math', 'Biology'], 'bus': ['Accounting', 'Marketing', 'Management'] };
+        faculty.onchange = () => { department.innerHTML = '<option value="">-- select department --</option>'; if (departmentsByFaculty[faculty.value]) { departmentsByFaculty[faculty.value].forEach(d => { const o = document.createElement('option'); o.textContent = d; department.appendChild(o); }); } }
+
+        function validateAll() { const ok = [validateMinText(), validateOnlyChars(), validateOnlyNums(), validateAlnum(), validateMandatory(), validateEmail(), validateCheckboxAndDropdown(), validateRadio(), validateMobile()].every(Boolean); submitBtn.disabled = !ok; return ok; }
+
+        function handleSubmit(e) { e.preventDefault(); if (!validateAll()) { alert('Form invalid!'); return; } alert('✅ Success! All validations passed.'); mainForm.reset(); updateRemaining(); submitBtn.disabled = true; }
+    </script>
+</body>
+
+</html>

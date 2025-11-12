@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form onsubmit="return validateMobile()">
+        <label for="mobileInput">Enter Mobile Number:</label><br>
+        <input type="text" id="mobileInput" name="mobile_number" placeholder=" 01XXXXXXXX">
+        <br>
+        <span id="mobileError" style="color: red;"></span>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function validateMobile() {
+            const input = document.getElementById('mobileInput');
+            const errorDisplay = document.getElementById('mobileError');
+            const number = input.value.trim();
+            const bdMobilePattern = /^(\+88)?01[3-9]\d{8}$/;
+            if (number === "") {
+                errorDisplay.textContent = "Mobile number is required.";
+                input.focus();
+                return false;
+            }
+            if (!bdMobilePattern.test(number)) {
+                errorDisplay.textContent = "Please enter a valid 11-digit BD mobile number ( 01XXXXXXXXX).";
+                input.focus();
+                return false;
+            }
+            // If validation passes
+            errorDisplay.textContent = "";
+            alert("Mobile number is valid. Form submitted!");
+            return true;
+        }
+    </script>
+</body>
+
+</html>

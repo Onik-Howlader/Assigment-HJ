@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="return validateSubmission()">
+        <label for="jsField">Enter required information:</label><br>
+        <input type="text" id="jsField" name="js_data">
+        <br>
+        <span id="errorMsg" style="color: red;"></span>
+        <br>
+        <button type="submit">Submit Form</button>
+    </form>
+    
+    <script>
+        function validateSubmission() {
+            const input = document.getElementById('jsField');
+            const errorDisplay = document.getElementById('errorMsg');
+
+            if (input.value.trim() === "") {
+                // Field is empty
+                errorDisplay.textContent = "This field cannot be left blank!";
+                input.focus(); // Set focus back to the empty field
+                return false; // Prevent form submission
+            }
+
+            // Field has content
+            errorDisplay.textContent = ""; // Clear any previous error
+            alert("Form Submitted!");
+            return true; // Allow form submission
+        }
+    </script>
+</body>
+</html>
